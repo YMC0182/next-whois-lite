@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Whois Lite
 
-## Getting Started
+一个轻量级 Whois 查询工具。
 
-First, run the development server:
+* 🚀 无需数据库、无需后台服务
+* 🔒 无追踪、无统计，注重隐私保护
+* ⚡ 基于 Next.js 构建
+* 📦 Fork 后即可一键部署到 Vercel
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 快速部署
+
+1. Fork 本仓库
+2. 登录 Vercel 新建选择仓库
+3. （可选）配置环境变量
+4. 完成部署
+
+## 环境变量
+
+所有环境变量均为可选项。
+
+### `REVALIDATE_IANA`
+
+> IANA 域名后缀数据缓存时间（单位：秒）。  
+> IANA 数据更新频率较低，建议设置为 **30～180 天**。
+
+```env
+//默认缓存30天
+REVALIDATE_IANA=2592000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### `REVALIDATE_RDAP`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> RDAP 查询结果缓存时间（单位：秒）。  
+> 即时数据，额度充足建议设置0或不设置。
 
-## Learn More
+```env
+//默认不缓存
+REVALIDATE_RDAP=300
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### `DISABLE_COPY`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> 隐藏页脚版权信息。**仅限个人使用**
 
-## Deploy on Vercel
+```env
+//默认显示
+DISABLE_COPY=false
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
